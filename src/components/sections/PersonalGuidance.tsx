@@ -8,6 +8,7 @@ import liveConsultationsImg from '../../assets/personal_guidance/live_consultati
 
 /**
  * Interface defining the structure for Personal Guidance cards.
+ * 
  */
 interface ExpertItem {
   badgeText: string;
