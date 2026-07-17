@@ -184,20 +184,19 @@ function DropletIcon({ className }: { className?: string }) {
 }
 
 const NAV_LINKS = [
-  { label: 'Special Events', id: 'special-events', icon: Sparkles, color: 'text-purple-600 dark:text-purple-400', borderColor: 'border-purple-400/40', bgIcon: 'bg-purple-400/5' },
-  { label: 'Astrology Services ▾', id: 'astrology-services', icon: Star, color: 'text-purple-600 dark:text-purple-400', borderColor: 'border-purple-400/40', bgIcon: 'bg-purple-400/5', items: ASTROLOGY_SERVICES_ITEMS, isWide: true },
-  { label: 'Remedies ▾', id: 'wealth-remedies', icon: Coins, color: 'text-purple-600 dark:text-purple-400', borderColor: 'border-purple-400/40', bgIcon: 'bg-purple-400/5', items: WEALTH_REMEDIES_ITEMS, isWide: true },
-  { label: 'Success Homas ▾', id: 'success-homas', icon: ShieldCheck, color: 'text-purple-600 dark:text-purple-400', borderColor: 'border-purple-400/40', bgIcon: 'bg-purple-400/5', items: SUCCESS_HOMAS_ITEMS, isWide: true },
-  { label: 'Store ▾', id: 'store', icon: ShoppingBag, color: 'text-purple-600 dark:text-purple-400', borderColor: 'border-purple-400/40', bgIcon: 'bg-purple-400/5', items: STORE_ITEMS, isWide: true },
-  { label: 'Free Astrology ▾', id: 'free-astrology', icon: Gift, color: 'text-purple-600 dark:text-purple-400', borderColor: 'border-purple-400/40', bgIcon: 'bg-purple-400/5', items: FREE_ASTROLOGY_ITEMS, isWide: true },
-  { label: 'Resources ▾', id: 'resources', icon: BookOpen, color: 'text-purple-600 dark:text-purple-400', borderColor: 'border-purple-400/40', bgIcon: 'bg-purple-400/5', items: RESOURCES_ITEMS, isWide: true },
+  { label: 'Astrology Services', id: 'astrology-services', icon: Star, color: 'text-purple-600 dark:text-purple-400', borderColor: 'border-purple-400/40', bgIcon: 'bg-purple-400/5', items: ASTROLOGY_SERVICES_ITEMS, isWide: true },
+  { label: 'Remedies', id: 'wealth-remedies', icon: Coins, color: 'text-purple-600 dark:text-purple-400', borderColor: 'border-purple-400/40', bgIcon: 'bg-purple-400/5', items: WEALTH_REMEDIES_ITEMS, isWide: true },
+  { label: 'Success Homas', id: 'success-homas', icon: ShieldCheck, color: 'text-purple-600 dark:text-purple-400', borderColor: 'border-purple-400/40', bgIcon: 'bg-purple-400/5', items: SUCCESS_HOMAS_ITEMS, isWide: true },
+  { label: 'Store', id: 'store', icon: ShoppingBag, color: 'text-purple-600 dark:text-purple-400', borderColor: 'border-purple-400/40', bgIcon: 'bg-purple-400/5', items: STORE_ITEMS, isWide: true },
+  { label: 'Free Astrology', id: 'free-astrology', icon: Gift, color: 'text-purple-600 dark:text-purple-400', borderColor: 'border-purple-400/40', bgIcon: 'bg-purple-400/5', items: FREE_ASTROLOGY_ITEMS, isWide: true },
+  { label: 'Resources', id: 'resources', icon: BookOpen, color: 'text-purple-600 dark:text-purple-400', borderColor: 'border-purple-400/40', bgIcon: 'bg-purple-400/5', items: RESOURCES_ITEMS, isWide: true },
 ];
 
 /** --- Shared Tailwind CSS Classes --- */
 
 const HEADER_STYLES = "sticky top-0 z-50 bg-gradient-to-r from-purple-100/95 via-fuchsia-100/95 to-pink-100/95 dark:bg-gradient-to-r dark:from-indigo-950/95 dark:via-purple-950/95 dark:to-[#0a0e17]/95 backdrop-blur-md transition-colors duration-500 shadow-sm";
 const MOBILE_TOGGLE_STYLES = "lg:hidden p-2 -ml-2 rounded-full border border-gold/25 text-purple dark:text-saffron hover:bg-gold/10 transition-colors";
-const DESKTOP_NAV_LINK_STYLES = "relative px-1 lg:px-1.5 xl:px-2 py-1.5 text-midnight/80 dark:text-cream/90 hover:text-amber-600 dark:hover:text-amber-400 transition-colors font-sans uppercase tracking-[0.05em] xl:tracking-widest text-[8px] lg:text-[9px] xl:text-[10px] font-semibold group whitespace-nowrap";
+const DESKTOP_NAV_LINK_STYLES = "relative flex items-center gap-1 px-1 lg:px-1.5 xl:px-2 py-1.5 text-midnight/80 dark:text-cream/90 hover:text-amber-600 dark:hover:text-amber-400 transition-colors font-sans uppercase tracking-[0.05em] xl:tracking-widest text-[8px] lg:text-[9px] xl:text-[10px] font-semibold group whitespace-nowrap";
 const THEME_TOGGLE_STYLES = "relative p-1.5 lg:p-2 xl:p-2.5 rounded-full border border-gold/25 text-purple dark:text-saffron hover:bg-gold/10 transition-all duration-300 shadow-sm";
 const MOBILE_DRAWER_STYLES = "lg:hidden fixed top-0 left-0 z-40 w-[85%] sm:w-80 h-[100dvh] overflow-hidden bg-white/90 dark:bg-[#0a0514]/90 backdrop-blur-2xl border-r border-white/20 dark:border-white/5 shadow-2xl flex flex-col";
 const MOBILE_NAV_LINK_WRAPPER_STYLES = "group flex items-center w-full p-3 rounded-xl hover:bg-midnight/5 dark:hover:bg-white/5 transition-all duration-300 relative z-10";
@@ -275,10 +274,10 @@ export function Navbar() {
 
   return (
     <header className={HEADER_STYLES}>
-      <div className="w-full max-w-full mx-auto flex items-center justify-between px-6 py-3">
+      <div className="w-full max-w-[1600px] mx-auto flex items-center justify-between px-4 lg:px-6 py-3">
 
         {/* --- Logo & Mobile Toggle --- */}
-        <div className="flex-1 flex items-center gap-1.5 lg:gap-3 min-w-max">
+        <div className="flex items-center gap-1.5 lg:gap-3 shrink-0">
           <button className={MOBILE_TOGGLE_STYLES} onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}>
             {isMobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
           </button>
@@ -288,7 +287,7 @@ export function Navbar() {
         </div>
 
         {/* --- Desktop Navigation --- */}
-        <nav className="hidden lg:flex justify-center items-center gap-0.5 lg:gap-1.5 xl:gap-3 text-sm font-medium">
+        <nav className="hidden lg:flex flex-1 justify-center items-center gap-0 lg:gap-1 xl:gap-4 text-sm font-medium px-1 xl:px-2">
           {NAV_LINKS.map((navItem) => (
             <div
               key={navItem.label}
@@ -298,6 +297,7 @@ export function Navbar() {
             >
               <button onClick={() => handleNavClick(navItem.id)} className={DESKTOP_NAV_LINK_STYLES}>
                 {navItem.label}
+                {navItem.items && <ChevronDown className="w-2.5 h-2.5 xl:w-3 xl:h-3 opacity-50 group-hover:opacity-100 transition-opacity" />}
                 <span className="absolute top-0 left-0 w-1.5 h-1.5 sm:w-2 sm:h-2 border-t-[2px] border-l-[2px] border-amber-500 opacity-0 group-hover:opacity-100 transition-all duration-300 -translate-x-2 -translate-y-2 group-hover:-translate-x-0.5 group-hover:-translate-y-0.5" />
                 <span className="absolute top-0 right-0 w-1.5 h-1.5 sm:w-2 sm:h-2 border-t-[2px] border-r-[2px] border-amber-500 opacity-0 group-hover:opacity-100 transition-all duration-300 translate-x-2 -translate-y-2 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                 <span className="absolute bottom-0 left-0 w-1.5 h-1.5 sm:w-2 sm:h-2 border-b-[2px] border-l-[2px] border-amber-500 opacity-0 group-hover:opacity-100 transition-all duration-300 -translate-x-2 translate-y-2 group-hover:-translate-x-0.5 group-hover:translate-y-0.5" />
@@ -353,7 +353,7 @@ export function Navbar() {
         </nav>
 
         {/* --- Desktop Actions & Theme Toggle --- */}
-        <div className="flex-1 flex items-center justify-end gap-1.5 lg:gap-3 sm:gap-4">
+        <div className="flex items-center justify-end gap-1.5 lg:gap-3 xl:gap-5 shrink-0">
           <a href="https://kundali-report.vercel.app/" target="_blank" rel="noopener noreferrer" className={DESKTOP_KUNDALI_BTN}>Free Kundali</a>
           <button className={DESKTOP_SIGNIN_BTN}>Sign In</button>
           <button onClick={toggleTheme} className={THEME_TOGGLE_STYLES} aria-label="Toggle Theme">
@@ -406,7 +406,7 @@ export function Navbar() {
                               <navItem.icon className="w-[22px] h-[22px] drop-shadow-sm" />
                             </div>
                             <span className={`font-sans text-[15px] sm:text-[16px] font-semibold tracking-wide transition-colors text-left ${isSubMenuOpen ? 'text-purple-700 dark:text-purple-300' : 'text-slate-800 dark:text-cream/90 group-hover:text-purple-600 dark:group-hover:text-purple-400'}`}>
-                              {navItem.label.replace(' ▾', '')}
+                              {navItem.label}
                             </span>
                           </div>
 

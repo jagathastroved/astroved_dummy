@@ -108,8 +108,8 @@ export function AIReports() {
 
       {/* --- Desktop Grid Layout Section --- */}
       <div className="hidden md:grid md:grid-cols-2 gap-6 lg:gap-8 max-w-3xl mx-auto">
-        {aiReportList.map((report, reportIndex) => (
-          <div key={reportIndex} className="group overflow-hidden rounded-[2.5rem] bg-[#f8f9fa] dark:bg-[#0b0e14] border border-gray-100 dark:border-white/5 hover:border-[#b052ff]/30 hover:shadow-[0_0_30px_rgba(176,82,255,0.15)] transition-all duration-500 flex flex-col h-full relative">
+        {aiReportList.map((report) => (
+          <div key={report.id} className="group overflow-hidden rounded-[2.5rem] bg-[#f8f9fa] dark:bg-[#0b0e14] border border-gray-100 dark:border-white/5 hover:border-[#b052ff]/30 hover:shadow-[0_0_30px_rgba(176,82,255,0.15)] transition-all duration-500 flex flex-col h-full relative">
             <div className="w-full h-56 lg:h-60 relative overflow-hidden rounded-t-[2.5rem]">
               <img
                 src={report.image}
