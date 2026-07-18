@@ -1,8 +1,8 @@
 import { useState, useEffect } from 'react';
 import { motion } from 'motion/react';
 import { MapPin, Calendar, Clock, Sun, Sunset, Moon, MoonStar, Star, ChevronDown } from 'lucide-react';
-import { fetchCountries, fetchCitySuggestions, fetchPanchangData, fetchTodayContent } from '../../services/astrovedService';
-import { searchLocation, reverseGeocode } from '../../services/locationService';
+import { fetchCitySuggestions, fetchPanchangData, fetchTodayContent } from '../../services/astrovedService';
+import { fetchCountries, searchLocation, reverseGeocode } from '../../services/locationService';
 
 const Styles = {
     SECTION_STYLES: "relative py-4 pb-20 md:pb-6 md:py-6 overflow-hidden",
@@ -143,19 +143,19 @@ export function PremiumPanchang() {
             try {
                 setIsSearchingCities(true);
                 const data = await fetchCitySuggestions(tempCountry, tempCity);
-                    if (Array.isArray(data)) {
-                        // Remove duplicates by City name
-                        const uniqueData = Array.from(new Map(data.map((item: any) => [item.City, item])).values());
-                        // Sort suggestions alphabetically by City name
-                        const sorted = [...uniqueData].sort((a: any, b: any) => {
-                            const cityA = a.City || '';
-                            const cityB = b.City || '';
-                            return cityA.localeCompare(cityB);
-                        });
-                        setCitySuggestions(sorted);
-                    } else {
-                        setCitySuggestions([]);
-                    }
+                if (Array.isArray(data)) {
+                    // Remove duplicates by City name
+                    const uniqueData = Array.from(new Map(data.map((item: any) => [item.City, item])).values());
+                    // Sort suggestions alphabetically by City name
+                    const sorted = [...uniqueData].sort((a: any, b: any) => {
+                        const cityA = a.City || '';
+                        const cityB = b.City || '';
+                        return cityA.localeCompare(cityB);
+                    });
+                    setCitySuggestions(sorted);
+                } else {
+                    setCitySuggestions([]);
+                }
             } catch (err) {
                 console.error("Error fetching city autocomplete suggestions:", err);
                 setCitySuggestions([]);
@@ -231,34 +231,34 @@ export function PremiumPanchang() {
 
                     try {
                         const geoData = await reverseGeocode(lat, lng);
-                            if (geoData && geoData.address) {
-                                const city = geoData.address.city || geoData.address.town || geoData.address.village || geoData.address.municipality || geoData.address.county || geoData.address.city_district || geoData.address.suburb || geoData.address.state || 'Detected Location';
-                                const state = geoData.address.state || '';
-                                const country = geoData.address.country || 'India';
-                                const statePart = state ? `${state}, ` : '';
-                                const formattedName = `${city}, ${statePart}${country}`;
-                                setLocationName(formattedName);
-                                localStorage.setItem('panchang_location_name', formattedName);
-                                setTempCity(city);
-                                setTempCountry(country);
+                        if (geoData && geoData.address) {
+                            const city = geoData.address.city || geoData.address.town || geoData.address.village || geoData.address.municipality || geoData.address.county || geoData.address.city_district || geoData.address.suburb || geoData.address.state || 'Detected Location';
+                            const state = geoData.address.state || '';
+                            const country = geoData.address.country || 'India';
+                            const statePart = state ? `${state}, ` : '';
+                            const formattedName = `${city}, ${statePart}${country}`;
+                            setLocationName(formattedName);
+                            localStorage.setItem('panchang_location_name', formattedName);
+                            setTempCity(city);
+                            setTempCountry(country);
 
-                                // Retrieve exact timezone & normalized location from Astroved API
-                                try {
-                                    const astrovedLocData = await fetchCitySuggestions(country, city);
-                                        if (Array.isArray(astrovedLocData) && astrovedLocData.length > 0) {
-                                            const match = astrovedLocData[0];
-                                            if (match.TimeZone) {
-                                                setTimezone(match.TimeZone);
-                                                localStorage.setItem('panchang_timezone', match.TimeZone);
-                                            }
-                                            const matchStatePart = match.StateorProvince ? `${match.StateorProvince}, ` : '';
-                                            const finalFormattedName = `${match.City}, ${matchStatePart}${match.Country}`;
-                                            setLocationName(finalFormattedName);
-                                            localStorage.setItem('panchang_location_name', finalFormattedName);
-                                        }
-                                    } catch (err) {
-                                        console.error("Failed to fetch Astroved exact location/timezone:", err);
+                            // Retrieve exact timezone & normalized location from Astroved API
+                            try {
+                                const astrovedLocData = await fetchCitySuggestions(country, city);
+                                if (Array.isArray(astrovedLocData) && astrovedLocData.length > 0) {
+                                    const match = astrovedLocData[0];
+                                    if (match.TimeZone) {
+                                        setTimezone(match.TimeZone);
+                                        localStorage.setItem('panchang_timezone', match.TimeZone);
                                     }
+                                    const matchStatePart = match.StateorProvince ? `${match.StateorProvince}, ` : '';
+                                    const finalFormattedName = `${match.City}, ${matchStatePart}${match.Country}`;
+                                    setLocationName(finalFormattedName);
+                                    localStorage.setItem('panchang_location_name', finalFormattedName);
+                                }
+                            } catch (err) {
+                                console.error("Failed to fetch Astroved exact location/timezone:", err);
+                            }
                         }
                     } catch (err) {
                         console.error("Reverse geocoding failed on mount:", err);
@@ -324,41 +324,41 @@ export function PremiumPanchang() {
         if (!query.trim()) return;
         try {
             const data = await searchLocation(query);
-                if (data && data.length > 0) {
-                    const newLat = parseFloat(data[0].lat);
-                    const newLng = parseFloat(data[0].lon);
-                    setCoordinates({ lat: newLat, lng: newLng });
-                    localStorage.setItem('panchang_lat', String(newLat));
-                    localStorage.setItem('panchang_lng', String(newLng));
+            if (data && data.length > 0) {
+                const newLat = parseFloat(data[0].lat);
+                const newLng = parseFloat(data[0].lon);
+                setCoordinates({ lat: newLat, lng: newLng });
+                localStorage.setItem('panchang_lat', String(newLat));
+                localStorage.setItem('panchang_lng', String(newLng));
 
-                    const displayName = data[0].display_name;
-                    const parts = displayName.split(',');
-                    const city = parts[0]?.trim() || '';
-                    const country = parts[parts.length - 1]?.trim() || '';
-                    const formattedDisplay = city && country ? `${city}, ${country}` : displayName;
-                    setLocationName(formattedDisplay);
-                    localStorage.setItem('panchang_location_name', formattedDisplay);
+                const displayName = data[0].display_name;
+                const parts = displayName.split(',');
+                const city = parts[0]?.trim() || '';
+                const country = parts[parts.length - 1]?.trim() || '';
+                const formattedDisplay = city && country ? `${city}, ${country}` : displayName;
+                setLocationName(formattedDisplay);
+                localStorage.setItem('panchang_location_name', formattedDisplay);
 
-                    // Try resolving timezone via Astroved API since nominatim succeeded
-                    if (city && country) {
-                        try {
-                                const astrovedLocData = await fetchCitySuggestions(country, city);
-                                if (Array.isArray(astrovedLocData) && astrovedLocData.length > 0) {
-                                    const match = astrovedLocData[0];
-                                    if (match.TimeZone) {
-                                        setTimezone(match.TimeZone);
-                                        localStorage.setItem('panchang_timezone', match.TimeZone);
-                                    }
-                                    const matchStatePart = match.StateorProvince ? `${match.StateorProvince}, ` : '';
-                                    const finalName = `${match.City}, ${matchStatePart}${match.Country}`;
-                                    setLocationName(finalName);
-                                    localStorage.setItem('panchang_location_name', finalName);
-                                }
-                        } catch (e) {
-                            console.error("Astroved location API lookup inside handleLocationSearch failed:", e);
+                // Try resolving timezone via Astroved API since nominatim succeeded
+                if (city && country) {
+                    try {
+                        const astrovedLocData = await fetchCitySuggestions(country, city);
+                        if (Array.isArray(astrovedLocData) && astrovedLocData.length > 0) {
+                            const match = astrovedLocData[0];
+                            if (match.TimeZone) {
+                                setTimezone(match.TimeZone);
+                                localStorage.setItem('panchang_timezone', match.TimeZone);
+                            }
+                            const matchStatePart = match.StateorProvince ? `${match.StateorProvince}, ` : '';
+                            const finalName = `${match.City}, ${matchStatePart}${match.Country}`;
+                            setLocationName(finalName);
+                            localStorage.setItem('panchang_location_name', finalName);
                         }
+                    } catch (e) {
+                        console.error("Astroved location API lookup inside handleLocationSearch failed:", e);
                     }
                 }
+            }
         } catch (err) {
             console.error("Geocoding query failed:", err);
         }
