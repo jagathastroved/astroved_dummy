@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
-import { ChevronLeft, ChevronRight, Flame, PhoneCall } from 'lucide-react';
+import { ChevronLeft, ChevronRight, Calendar as CalendarIcon, Clock, Flame, PhoneCall } from 'lucide-react';
+import { fetchSpecialEvents } from '../../services/astrovedService';
 import { motion, AnimatePresence } from 'motion/react';
 import Vastu_Homa from '../../assets/Special_events/Vastu_Homa.jpg';
 import Ashada_Navratri from '../../assets/Special_events/Ashada_Navratri.jpg';
@@ -278,6 +279,29 @@ const preloadImages = async (events: ApiEventItem[]) => {
 };
 
 /**
+ * Helper to determine currency based on stored location.
+ */
+const getUserCurrency = () => {
+  const savedLocation = localStorage.getItem('panchang_location_name');
+
+  if (!savedLocation) {
+    return 'INR';
+  }
+
+  const normalizedLocation = savedLocation.toLowerCase();
+
+  if (normalizedLocation.includes('india')) {
+    return 'INR';
+  }
+
+  if (normalizedLocation.includes('malaysia')) {
+    return 'MYR';
+  }
+
+  return 'USD';
+};
+
+/**
  * SpecialEvents Component
  * 
  * Fetches dynamic events from an external API and renders them in an interactive carousel,
@@ -301,11 +325,8 @@ export function SpecialEvents() {
     const fetchEvents = async () => {
       try {
         setIsLoading(true);
-        const response = await fetch('https://phplexus.astroved.com/wp-json/api/v1/new-home-slider/USD');
-        if (!response.ok) {
-          throw new Error(`HTTP error! status: ${response.status}`);
-        }
-        const data = await response.json();
+        const currency = getUserCurrency();
+        const data = await fetchSpecialEvents(currency);
 
         if (Array.isArray(data) && data.length > 0 && data[0].desktop_content) {
           const parser = new DOMParser();
